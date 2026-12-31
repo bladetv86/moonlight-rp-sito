@@ -142,7 +142,7 @@ small{display:block;margin-top:5px;font-size:17px;color:var(--second)}
  .lore>img{width:100%;height:330px;object-position:0 30%;-webkit-mask:linear-gradient(#000 40%,transparent);mask:linear-gradient(#000 40%,transparent)}.lore .dentro{padding-block:270px 20px}.lore .col{margin:0}
  .tasti{grid-template-columns:minmax(0,1fr)}.stella span::before,.stella span::after{display:none}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.scena .luce{opacity:1}}
+html.calmo{scroll-behavior:auto}html.calmo *,html.calmo *::before,html.calmo *::after{animation:none!important;transition:none!important}html.calmo .scena .luce{opacity:1}
 
 /* ═════════ MAGIA ═════════ */
 @media(hover:hover){html,body{cursor:url(bacchetta.png) 6 6,default}a,button,summary,select,.casa,.scheda{cursor:url(bacchetta-luce.png) 6 6,pointer!important}}
@@ -227,10 +227,17 @@ small{display:block;margin-top:5px;font-size:17px;color:var(--second)}
 #lettera::after{content:"";position:absolute;z-index:3;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 42%,#fff,#dbe9ff 30%,#7fa8f0 70%)}
 #lettera.luce::after{opacity:1;transition:opacity .9s}#lettera.via{opacity:0;transition:opacity 1.3s}
 @media(max-width:720px){.casa::before,.box::before,.scheda::before{border-width:44px}.box{padding:44px 32px}.scheda{padding:30px 34px}.riquadri,.case{gap:34px}.rune{width:29%}.lore>.lumos{filter:brightness(1.4)}.barra .suono{width:36px}}
-@media(prefers-reduced-motion:reduce){.js .appare{opacity:1;filter:none;translate:none}#polvere,.fumo,.candele{display:none}}
+html.calmo .js .appare{opacity:1;filter:none;translate:none}html.calmo #polvere,html.calmo .fumo,html.calmo .candele{display:none}
 /* due copie del lembo: una sopra la lettera finché è chiusa, una dietro quando è aperta */
 .busta>.lembo:not(.sopra-lembo){visibility:hidden}.busta .sopra-lembo{z-index:3}.busta .sigillo{z-index:4}.busta .corpo{z-index:2}.busta .foglio{z-index:1}
 .aperta .busta .sopra-lembo{animation:dietro 0s .8s forwards}@keyframes dietro{to{z-index:0}}
 .busta:focus{outline:none}.busta:focus-visible{outline:2px solid var(--oro);outline-offset:14px}
 #lettera .busta{transition:translate 1.4s .4s}#lettera.aperta .busta{animation:none;translate:0 15svh}
 @media(max-width:560px){.barra .disc{width:42px;padding:0;justify-content:center;font-size:0}.barra .logo img{height:36px}}
+
+/* interruttore degli effetti, per chi ha le animazioni spente nel computer */
+#accendi{display:none}.calmo #accendi{display:inline-flex;margin-top:22px;font-size:16px}
+.calmo #lettera p{margin-top:0}.calmo #lettera{align-content:center;gap:34px}
+.effetti[aria-pressed=false]{color:#7c879d}.effetti[aria-pressed=true]{filter:drop-shadow(0 0 6px rgba(246,226,182,.8))}
+.barra .suono+.suono{margin-left:-14px}
+@media(max-width:370px){.barra .suono:not(.effetti){display:none}}

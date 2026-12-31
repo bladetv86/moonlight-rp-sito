@@ -1,6 +1,6 @@
 /* Moonlight RP: effetti magici. Se una parte non è disponibile nel browser, il sito resta leggibile lo stesso. */
 {
-  const R = document.documentElement, calmo = matchMedia("(prefers-reduced-motion: reduce)").matches, tocco = matchMedia("(hover: none)").matches;
+  const R = document.documentElement, calmo = R.classList.contains("calmo"), tocco = matchMedia("(hover: none)").matches;
   const q = (s, e = document) => e.querySelector(s), qq = (s, e = document) => [...e.querySelectorAll(s)], caso = (a, b) => a + Math.random() * (b - a);
   const DPR = Math.min(devicePixelRatio || 1, 1.5);
 
@@ -18,7 +18,12 @@
     } catch {}
   };
   const carillon = () => [523, 659, 784, 988, 1175, 1568].forEach((f, i) => nota(f, i * .11, .05, 2.4));
-  const bs = q(".suono");
+  /* effetti accesi o spenti: decide l'impostazione del computer, finché chi visita non sceglie da sé */
+  const scegli = si => { try { localStorage.setItem("moonlight-effetti", si ? "si" : "no"); location.reload(); } catch {} };
+  const be = q(".effetti");
+  if (be) { be.setAttribute("aria-pressed", !calmo); be.setAttribute("aria-label", calmo ? "Accendi gli effetti magici" : "Spegni gli effetti magici"); be.title = be.getAttribute("aria-label"); be.addEventListener("click", () => scegli(calmo)); }
+  q("#accendi")?.addEventListener("click", () => { try { sessionStorage.setItem("rivedi", "1"); } catch {} scegli(true); });
+  const bs = q(".suono:not(.effetti)");
   if (bs) {
     const segna = () => { bs.setAttribute("aria-pressed", suona); bs.setAttribute("aria-label", suona ? "Disattiva i suoni" : "Attiva i suoni"); };
     segna();
