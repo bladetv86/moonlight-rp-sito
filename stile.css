@@ -261,3 +261,9 @@ html.calmo .js .appare{opacity:1;filter:none;translate:none}html.calmo #polvere,
 .senza3d .luce{animation:accendi .9s ease-out forwards,viva 4.2s 3s ease-in-out infinite!important}
 .senza3d .luce:nth-of-type(3){animation-duration:.9s,5.3s!important}.senza3d .luce:nth-of-type(4){animation-duration:.9s,3.4s!important}.senza3d .luce:nth-of-type(5){animation-duration:.9s,6.7s!important}.senza3d .luce:nth-of-type(6){animation-duration:.9s,4.9s!important}
 @keyframes viva{0%,100%{opacity:1}18%{opacity:.7}26%{opacity:1}48%{opacity:.25}58%{opacity:.35}70%{opacity:1}84%{opacity:.75}}
+.hero h1{position:relative;width:clamp(310px,32vw,500px);margin:10px 0 18px -10px}.hero h1 img{width:100%}
+.scia{position:absolute;inset:0;pointer-events:none;-webkit-mask:url(logo-maschera.webp) 0 0/100% 100%;mask:url(logo-maschera.webp) 0 0/100% 100%;background:linear-gradient(105deg,transparent 40%,rgba(120,200,255,.5) 46%,#fff 50%,rgba(205,170,255,.55) 54%,transparent 60%) 130% 0/280% 100% no-repeat;animation:scia 6.5s 2s ease-in-out infinite both}
+@keyframes scia{0%{background-position:130% 0}55%,100%{background-position:-40% 0}}
+.calmo .scia{display:none}
+footer{padding-bottom:26px}footer nav{padding-bottom:0}
+@media(max-width:720px){.hero h1{width:min(88vw,430px);margin-inline:auto}.hero h1 img{width:100%!important}}
