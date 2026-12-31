@@ -4,44 +4,37 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Background · Moonlight RP</title>
-<meta name="claude:search" content="Pagina per preparare il Background di un personaggio di Moonlight RP: consigli su cosa raccontare e un modulo con nome, età, origine, aspetto e storia, salvato nel browser e da copiare nella scheda in gioco.">
+<meta name="claude:search" content="Pagina per preparare il Background di un personaggio di Moonlight RP: consigli e un modulo con nome, età, origine, aspetto e storia, salvato nel browser e da copiare nella scheda in gioco.">
 <meta name="description" content="La storia del personaggio prima di Hogwarts. Preparala qui con calma, poi incollala nella scheda in gioco.">
 <meta property="og:title" content="Background · Moonlight RP">
 <meta property="og:description" content="La storia del personaggio prima di Hogwarts. Preparala qui con calma, poi incollala nella scheda in gioco.">
+<meta property="og:type" content="website">
 <meta property="og:image" content="https://moonlightrp.it/anteprima.jpg">
-<meta name="theme-color" content="#0b101d">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#080d19">
 <link rel="icon" href="icona.png">
-<link rel="stylesheet" href="stile.css?v=2">
+<link rel="stylesheet" href="stile.css?v=8">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
-<header class="testata">
-  <nav aria-label="Pagine"><a class="casa" href="index.html">Home</a><a href="index.html#lore">Lore</a><a href="case.html">Le Case</a><a href="guida.html">Guida</a><a href="regolamento.html">Regolamento</a><a href="background.html" aria-current="page">Background</a><a class="disc" href="https://discord.gg/jTfANtmYg9">Discord</a></nav>
-  <a class="marchio" href="index.html"><img src="logo-scritta.webp" alt="Moonlight RP" width="1067" height="263"></a>
-  <h1>Il tuo Background</h1>
-  <p>La storia del personaggio prima di Hogwarts. Preparala qui con calma, poi incollala nella scheda in gioco.</p>
-</header>
-<main>
-<div class="bg"><section class="consigli"><h2>Cosa raccontare</h2>
-<ul><li><b>Origini.</b> Dove è nato, chi l'ha cresciuto, che rapporto ha la famiglia con la magia.</li>
-<li><b>La prima magia.</b> Quanti anni aveva, cosa è successo, chi ha visto.</li>
-<li><b>Il carattere.</b> Un pregio che gli altri notano e un difetto che lui nega.</li>
-<li><b>Una paura.</b> Precisa: funziona meglio di una generica.</li>
-<li><b>Un desiderio.</b> Cosa spera di trovare a Hogwarts.</li></ul>
-<h3>Da evitare</h3><p>Parentele con personaggi famosi, poteri fuori scala, destini già scritti. Non scegliere la Casa: ci pensa il Cappello. La storia finisce sul treno, il 1° settembre 1891.</p></section>
-<form id="scheda" autocomplete="off"><h2>La scheda</h2>
-<p>I campi sono gli stessi della scheda in gioco. Quello che scrivi resta salvato solo in questo browser. L'età è quella del personaggio: chi gioca deve avere almeno 18 anni.</p>
-<div class="riga"><label for="nome">Nome e cognome<input id="nome" maxlength="60"></label><label for="eta">Età<input id="eta" type="number" min="11" max="120" inputmode="numeric"></label></div>
+<header class="barra"><a class="logo" href="index.html"><img src="logo-largo.webp" alt="Moonlight RP" width="1195" height="280"></a><nav aria-label="Pagine"><a href="index.html">Home</a><a href="index.html#lore">Lore</a><a href="case.html">Le Case</a><a href="guida.html">Guida</a><a href="regolamento.html">Regolamento</a><a href="background.html" aria-current="page">Background</a></nav><a class="disc" href="https://discord.gg/jTfANtmYg9"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8.500 10.500h.01M12 10.500h.01M15.500 10.500h.01" stroke-width="2.200"/></svg>Discord</a><button class="suono" type="button" aria-label="Suoni" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/><path class="no" d="M3 3l18 18"/></svg></button><details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary><div><a href="index.html">Home</a><a href="index.html#lore">Lore</a><a href="case.html">Le Case</a><a href="guida.html">Guida</a><a href="regolamento.html">Regolamento</a><a href="background.html" aria-current="page">Background</a></div></details></header>
+<main class="pagina">
+<div class="dentro apertura"><div class="sopra">Crea il tuo personaggio</div><h1>Il tuo Background</h1><p>La storia del personaggio prima di Hogwarts. Preparala qui con calma, poi incollala nella scheda in gioco.</p><div class="filo"></div></div>
+<div class="dentro riquadri"><section class="box" id="raccontare"><h2><span class="num">01</span>Cosa raccontare</h2><ul><li><b>Origini.</b> Dove è nato, chi l'ha cresciuto, che rapporto ha la famiglia con la magia.</li><li><b>La prima magia.</b> Quanti anni aveva, cosa è successo, chi ha visto.</li><li><b>Il carattere.</b> Un pregio che gli altri notano e un difetto che lui nega.</li><li><b>Una paura.</b> Precisa: funziona meglio di una generica.</li><li><b>Un desiderio.</b> Cosa spera di trovare a Hogwarts.</li></ul></section><section class="box" id="evitare"><h2><span class="num">02</span>Da evitare</h2><p>Parentele con personaggi famosi, poteri fuori scala, destini già scritti. Non scegliere la Casa: ci pensa il Cappello. La storia finisce sul treno, il 1° settembre 1891.</p></section><section class="box" id="compila"><h2><span class="num">03</span>La scheda</h2><p>I campi sono gli stessi della scheda in gioco. Quello che scrivi resta salvato solo in questo browser. L'età è quella del personaggio: chi gioca deve avere almeno 18 anni.</p>
+<form id="scheda" autocomplete="off"><div class="riga"><label for="nome">Nome e cognome<input id="nome" maxlength="60"></label><label for="eta">Età<input id="eta" type="number" min="11" max="120" inputmode="numeric"></label></div>
 <label for="origine">Origine<select id="origine"><option value="">Scegli</option><option>Purosangue</option><option>Mezzosangue</option><option>Nato Babbano</option><option>Magonò</option></select></label>
 <label for="aspetto">Aspetto, come ti vedono gli altri<input id="aspetto" maxlength="140"></label><small id="c-aspetto"></small>
-<label for="storia">Storia del personaggio<textarea id="storia" rows="14" maxlength="4000"></textarea></label><small id="c-storia"></small>
-<div class="azioni"><button class="btn chiaro" type="button" data-copia="tutto">Copia tutta la scheda</button><button class="btn" type="button" data-copia="aspetto">Copia l'aspetto</button><button class="btn" type="button" data-copia="storia">Copia la storia</button></div>
-<p id="esito" role="status"></p>
-<h3>Come si invia</h3><p>In gioco apri il menu con Esc, poi Personaggio e roleplay, Scheda del personaggio. Incolla i testi e invia: lo staff la legge e ti risponde con un gufo.</p></form></div>
+<label for="storia">Storia del personaggio<textarea id="storia" rows="13" maxlength="4000"></textarea></label><small id="c-storia"></small>
+<div class="azioni"><button class="btn pieno" type="button" data-copia="tutto">Copia tutta la scheda</button><button class="btn" type="button" data-copia="aspetto">Copia l'aspetto</button><button class="btn" type="button" data-copia="storia">Copia la storia</button></div>
+<p id="esito" role="status"></p></form></section><section class="box" id="inviare"><h2><span class="num">04</span>Come si invia</h2><p>In gioco apri il menu con Esc, poi Personaggio e roleplay, Scheda del personaggio. Incolla i testi e invia: lo staff la legge e ti risponde con un gufo.</p></section></div>
 </main>
-<footer>
-  <div><a href="index.html">Home</a><a href="index.html#lore">Lore</a><a href="case.html">Le Case</a><a href="guida.html">Guida</a><a href="regolamento.html">Regolamento</a><a href="background.html">Background</a><a href="https://discord.gg/jTfANtmYg9">Discord</a></div>
-  <p>Progetto amatoriale, non affiliato a Warner Bros. Games, Portkey Games o Avalanche Software. Hogwarts Legacy e Harry Potter appartengono ai rispettivi titolari.</p>
-</footer>
+<footer><nav aria-label="Piede"><a href="index.html"><img src="logo-largo.webp" alt="Moonlight RP" width="1195" height="280"></a><a href="index.html">Home</a><a href="index.html#lore">Lore</a><a href="case.html">Le Case</a><a href="guida.html">Guida</a><a href="regolamento.html">Regolamento</a><a href="background.html">Background</a><a href="https://discord.gg/jTfANtmYg9">Discord</a></nav><p>Progetto amatoriale, non affiliato a Warner Bros. Games, Portkey Games o Avalanche Software. Hogwarts Legacy e Harry Potter appartengono ai rispettivi titolari.</p></footer>
+<script>
+{
+  const m = document.querySelector('.menu');
+  m.addEventListener('click', e => { if (e.target.closest('a')) m.open = false; });
+}
+</script>
 <script>
 {
   const $ = id => document.getElementById(id), campi = ["nome", "eta", "origine", "aspetto", "storia"], KEY = "moonlight-scheda";
@@ -70,5 +63,6 @@
   }));
 }
 </script>
+<script src="magia.js?v=8"></script>
 </body>
 </html>
