@@ -122,6 +122,79 @@
   };
   if (!calmo && hero) nebbia(hero);
 
+  /* ── base comune per luna e finestre: uno shader con le sue immagini ── */
+  const tenda = (c, frag, immagini, ogni, fps, pronta) => {
+    const g = c.getContext("webgl", { alpha: true, premultipliedAlpha: false }); if (!g) return c.remove();
+    const P = g.createProgram(), V = "attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}";
+    for (const [t, s] of [[g.VERTEX_SHADER, V], [g.FRAGMENT_SHADER, "precision highp float;varying vec2 v;uniform float t,nox;" + frag]]) { const o = g.createShader(t); g.shaderSource(o, s); g.compileShader(o); g.attachShader(P, o); }
+    g.linkProgram(P); if (!g.getProgramParameter(P, g.LINK_STATUS)) { console.warn("Effetto non disponibile", g.getProgramInfoLog(P)); return c.remove(); } g.useProgram(P);
+    g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW); const l = g.getAttribLocation(P, "p"); g.enableVertexAttribArray(l); g.vertexAttribPointer(l, 2, g.FLOAT, false, 0, 0);
+    const u = n => g.getUniformLocation(P, n);
+    Promise.all(immagini.map(([src, vicino], i) => new Promise((si, no) => { const m = new Image(); m.onload = () => si([m, vicino, i]); m.onerror = no; m.src = src; }))).then(L => {
+      g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL, true); g.pixelStorei(g.UNPACK_COLORSPACE_CONVERSION_WEBGL, g.NONE);
+      for (const [m, vicino, i] of L) { g.activeTexture(g.TEXTURE0 + i); g.bindTexture(g.TEXTURE_2D, g.createTexture()); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, m); for (const a of [g.TEXTURE_WRAP_S, g.TEXTURE_WRAP_T]) g.texParameteri(g.TEXTURE_2D, a, g.CLAMP_TO_EDGE); for (const a of [g.TEXTURE_MIN_FILTER, g.TEXTURE_MAG_FILTER]) g.texParameteri(g.TEXTURE_2D, a, vicino ? g.NEAREST : g.LINEAR); g.uniform1i(u("i" + i), i); }
+      const o = new ResizeObserver(() => { c.width = Math.max(2, c.clientWidth * DPR); c.height = Math.max(2, c.clientHeight * DPR); g.viewport(0, 0, c.width, c.height); }); o.observe(c);
+      let inizio = null, buio = 0, ultimo = 0;
+      animaSe(c, s => {
+        if (R.classList.contains("chiusa")) return;
+        inizio ??= s; const d = Math.min(.1, s - ultimo); ultimo = s; const m = R.classList.contains("nox") ? 1 : 0; buio += Math.sign(m - buio) * Math.min(Math.abs(m - buio), d * .55);
+        g.uniform1f(u("t"), s - inizio); g.uniform1f(u("nox"), buio); ogni(g, u); g.drawArrays(g.TRIANGLES, 0, 3);
+      }, fps);
+      pronta?.();
+    }).catch(() => c.remove());
+  };
+
+  /* ── la luna: una sfera che gira, con la luce che cambia e le nuvole che passano ── */
+  const LUNA = `uniform sampler2D i0;uniform vec2 m;
+    float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+    float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+    float b(vec2 p){return n(p)*.55+n(p*2.1+3.)*.28+n(p*4.3+7.)*.17;}
+    vec2 uv(vec3 q){return vec2(fract(atan(q.y,q.x)/6.28318),.5+asin(clamp(q.z,-1.,1.))/3.14159);}
+    void main(){vec2 p=(v*2.-1.)*1.5;float r=length(p);float in_=smoothstep(1.,.982,r);
+    vec3 N=vec3(p,sqrt(max(0.,1.-r*r)));float a=t*.11,k=.22;
+    vec3 q=vec3(N.x,N.y*cos(k)-N.z*sin(k),N.y*sin(k)+N.z*cos(k));q=vec3(q.z*cos(a)-q.x*sin(a),q.z*sin(a)+q.x*cos(a),q.y);
+    vec2 w=uv(q);w.x=clamp(w.x,.001,.999);vec3 s=texture2D(i0,w).rgb;float e=.0024;
+    float hx=texture2D(i0,vec2(fract(w.x+e),w.y)).g-texture2D(i0,vec2(fract(w.x-e+1.),w.y)).g,hy=texture2D(i0,w+vec2(0.,e)).g-texture2D(i0,w-vec2(0.,e)).g;
+    vec3 B=normalize(N+vec3(-hx,-hy,0.)*5.5);
+    vec3 L=normalize(vec3(-.45+.45*sin(t*.23)+m.x*.5,.4+.12*cos(t*.31)+m.y*.4,.8));
+    float d=max(0.,dot(B,L));float base=max(0.,dot(N,L));
+    vec3 tinta=mix(vec3(.50,.86,1.),vec3(.88,.76,1.),smoothstep(-.7,.8,p.x*.6-p.y*.7+.35*sin(t*.4)));tinta=mix(tinta,vec3(1.,.86,.95),.35*smoothstep(.2,.9,p.x-p.y*.5));
+    vec3 c=tinta*(pow(s.r,1.25)*1.28)*(.34+.95*d*smoothstep(-.1,.3,base))+tinta*.12;
+    float vena=smoothstep(.06,.0,abs(b(w*vec2(9.,5.)+t*.05)-.5))*s.b;c+=vec3(.35,.75,1.)*vena*(.35+.35*sin(t*1.3+w.x*20.));
+    c+=vec3(.55,.8,1.)*pow(1.-N.z,2.6)*.75;
+    float nv=b(vec2(p.x*1.2-t*.075,p.y*3.1+t*.012));nv=smoothstep(.5,.8,nv);c=mix(c,vec3(.30,.38,.58),nv*.62);
+    float puls=.82+.18*sin(t*.85);float al=exp(-(r-1.)*5.2)*.62*puls+exp(-(r-1.)*16.)*.4;al*=smoothstep(1.5,1.12,r);
+    vec3 alo=mix(vec3(.58,.82,1.),vec3(.78,.74,1.),.5+.5*sin(t*.37));
+    float buio=1.-.45*nox;gl_FragColor=vec4(mix(alo,c,in_)*buio,mix(clamp(al,0.,1.)*(1.-nv*.35),1.,in_));}`;
+  const luna = (dove, classe) => {
+    const c = tela("luna " + classe, dove); let mx = 0, my = 0, x = 0, y = 0;
+    addEventListener("pointermove", e => { mx = e.clientX / innerWidth * 2 - 1; my = 1 - e.clientY / innerHeight * 2; }, { passive: true });
+    tenda(c, LUNA, [["luna.webp", false]], (g, u) => { x += (mx - x) * .04; y += (my - y) * .04; g.uniform2f(u("m"), x, y); }, 36);
+  };
+
+  /* ── le finestre: ognuna si accende, trema, si spegne e ogni tanto dentro si vede un incantesimo ── */
+  const FINESTRE = `uniform sampler2D i0,i1;
+    float h(float n){return fract(sin(n*91.345)*47453.545);}
+    float n1(float x){float i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(h(i),h(i+1.),f);}
+    void main(){vec4 c=texture2D(i0,v);if(c.a<.01){gl_FragColor=vec4(0.);return;}vec2 k=texture2D(i1,v).rg;float id=k.x*255.+1.,tp=k.y;
+    float nasce=smoothstep(0.,.7,t-.3-h(id)*4.2);if(tp>.9)nasce=smoothstep(0.,2.4,t-4.);if(tp>.3&&tp<.9)nasce=smoothstep(0.,.35,t-.2-h(id)*1.4);
+    float per=9.+h(id+3.)*17.,fase=t/per+h(id+5.),ciclo=fract(fase),giro=floor(fase);
+    float spenta=step(.6,h(id*1.7+giro))*smoothstep(.0,.05,ciclo-.35)*smoothstep(.0,.05,.68-ciclo);if(tp>.3)spenta=0.;
+    float fiamma=.95+.34*(n1(t*5.5+id*13.)-.5)+.20*(n1(t*13.+id*7.)-.5);if(tp>.9)fiamma=.95+.16*sin(t*1.1+v.y*30.)*sin(t*.7+v.x*42.)+.1*(n1(t*3.)-.5);
+    float ombra=0.;if(tp<.3&&h(id+9.)>.55){float px=fract(t*.13+h(id+2.));ombra=smoothstep(.10,.0,abs(px-.5))*.75;}
+    float l=nasce*(1.-spenta)*fiamma*(1.-ombra);
+    float g2=floor(t*.22+h(id+7.)*9.),f2=fract(t*.22+h(id+7.)*9.);float mg=step(.93,h(id*2.3+g2*5.1))*step(tp,.3)*smoothstep(0.,.04,f2)*exp(-f2*7.);
+    vec3 col=c.rgb*vec3(1.08,1.,.92);float lu=dot(c.rgb,vec3(.4,.4,.2));float q=h(id+g2);vec3 inc=q<.33?vec3(.35,.7,1.3):q<.66?vec3(.4,1.25,.6):vec3(1.05,.45,1.3);
+    col=mix(col,inc*lu*1.7,clamp(mg*1.6,0.,1.));l=max(l,mg*1.4*nasce);
+    if(tp>.9){vec3 arco=.5+.5*cos(6.283*(v.y*2.2+v.x*1.3+t*.06+vec3(0.,.33,.67)));col=mix(col,col*(.65+.7*arco),.38);}
+    l*=1.-smoothstep(h(id+4.)*.7,h(id+4.)*.7+.3,nox);
+    gl_FragColor=vec4(min(col*(.72+.42*l),1.),c.a*clamp(l*1.25,0.,1.));}`;
+  if (!calmo && hero) {
+    const sc = q(".scena"); luna(sc, "grande");
+    const c = document.createElement("canvas"); c.className = "vetri"; sc.insertBefore(c, q(".luce", sc)); tenda(c, FINESTRE, [["luci.webp", false], ["finestre.png", true]], () => {}, 36, () => R.classList.add("vive"));
+  }
+  if (!calmo && pag && innerWidth > 720) luna(pag, "piccola");
+
   /* ── comparsa degli elementi ── */
   if (!calmo && "IntersectionObserver" in window) {
     const el = qq(".stella,.scheda,.lore .sopra,.lore h2,.lore .frase,.cap,.lore .freccia,.passi li,.casa,.box,.indice");
