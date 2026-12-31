@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Moonlight RP</title>
-<meta name="claude:search" content="Sito di Moonlight RP, server roleplay italiano per Hogwarts Legacy, in arrivo. Un castello gotico realistico di notte, sotto una grande luna, accende le finestre una alla volta. Racconta il percorso dello studente, la vita al castello e come si entra. Landing page di un server di gioco.">
+<meta name="claude:search" content="Sito di Moonlight RP, server roleplay italiano per Hogwarts Legacy, in arrivo. Un castello gotico realistico di notte accende le finestre una alla volta. Racconta la lore, il percorso dello studente, le quattro Case e come iniziare. Landing page di un server di gioco.">
 <meta name="description" content="Moonlight RP, server roleplay italiano per Hogwarts Legacy. In arrivo.">
 <meta property="og:title" content="Moonlight RP">
 <meta property="og:description" content="Server roleplay italiano per Hogwarts Legacy. In arrivo.">
@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b101d">
 <link rel="icon" href="icona.png">
-<link rel="stylesheet" href="stile.css">
+<link rel="stylesheet" href="stile.css?v=2">
 </head>
 <body>
 <header class="arrivo" id="inizio">
@@ -24,15 +24,29 @@
     <img class="luce" src="luci0.webp" alt=""><img class="luce" src="luci1.webp" alt=""><img class="luce" src="luci2.webp" alt=""><img class="luce" src="luci3.webp" alt=""><img class="luce" src="luci4.webp" alt=""><img class="luce" src="luci5.webp" alt="">
   </div>
   <div class="nebbia" aria-hidden="true"></div>
-  <nav aria-label="Sezioni"><a href="#percorso">Il percorso</a><a href="#castello">Al castello</a><a href="#entrare">Come si entra</a></nav>
+  <nav aria-label="Pagine"><a class="casa" href="index.html" aria-current="page">Home</a><a href="index.html#lore">Lore</a><a href="case.html">Le Case</a><a href="guida.html">Guida</a><a href="regolamento.html">Regolamento</a><a href="background.html">Background</a><a class="disc" href="https://discord.gg/jTfANtmYg9">Discord</a></nav>
   <div class="titolo">
     <h1><picture><source media="(max-aspect-ratio:6/5)" srcset="logo.webp" width="1067" height="703"><img src="logo-scritta.webp" alt="Moonlight RP" width="1067" height="263"></picture></h1>
     <p>Un server roleplay italiano per Hogwarts Legacy. È il 1891, e il castello sta per riaprire le porte.</p>
-    <div class="azioni"><span class="stato">In arrivo</span><a class="btn" data-discord href="#" hidden>Entra nel Discord</a><a class="btn chiaro" href="#percorso">Scopri il server</a></div>
+    <div class="azioni"><span class="stato">In arrivo</span><a class="btn" data-discord href="#" hidden>Entra nel Discord</a><a class="btn chiaro" href="#lore">Scopri la lore</a></div>
   </div>
 </header>
 
 <main>
+<section id="lore">
+  <div class="due">
+    <div>
+      <h2>La luna che non cala</h2>
+      <p class="intro">La lore di Moonlight, estate 1891.</p>
+    </div>
+    <div class="capitoli">
+      <article><h3>Le notti chiare</h3><p>A luglio gli abitanti di Hogsmeade hanno smesso di accendere i lampioni. La luna sopra il castello è rimasta piena per undici notti di fila, e nessun almanacco sa spiegare perché.</p></article>
+      <article><h3>Quello che si è svegliato</h3><p>Sotto quella luce gli incantesimi più vecchi di Hogwarts hanno ripreso a funzionare. Porte murate da secoli si sono socchiuse. Un ritratto ha ripetuto fino all'alba un nome che non compare in nessun registro.</p></article>
+      <article><h3>Due funzionari</h3><p>Il Ministero ha parlato di fenomeno atmosferico e ha mandato due funzionari a contare le porte. Ne è tornato uno. Il 1° settembre la scuola riapre lo stesso, e tu sei sul treno.</p></article>
+    </div>
+  </div>
+</section>
+
 <section id="percorso">
   <h2>Dal treno al diploma</h2>
   <p class="intro">Il tuo personaggio parte da studente e cresce a ogni lezione. Sono sette anni di scuola, e poi una vita da adulto.</p>
@@ -44,6 +58,16 @@
     <li><i style="--n:4"></i><h3>Gli esami</h3><p>G.U.F.O. al quinto anno, M.A.G.O. al settimo. Senza presenze e buoni voti non si passa.</p></li>
     <li><i style="--n:5"></i><h3>Dopo il diploma</h3><p>Una carriera al Ministero o tra gli Auror, una bottega a Hogsmeade, una casa tutta tua.</p></li>
   </ol>
+</section>
+
+<section id="case">
+  <h2>In quale Casa finirai?</h2>
+  <div class="stemmi">
+    <a href="case.html#grifondoro"><img src="grifondoro.webp" alt="" width="421" height="460" loading="lazy"><b class="g">Grifondoro</b></a>
+    <a href="case.html#tassorosso"><img src="tassorosso.webp" alt="" width="428" height="460" loading="lazy"><b class="t">Tassorosso</b></a>
+    <a href="case.html#corvonero"><img src="corvonero.webp" alt="" width="428" height="460" loading="lazy"><b class="c">Corvonero</b></a>
+    <a href="case.html#serpeverde"><img src="serpeverde.webp" alt="" width="428" height="460" loading="lazy"><b class="s">Serpeverde</b></a>
+  </div>
 </section>
 
 <section id="castello">
@@ -60,23 +84,23 @@
       <div><dt>Gufi e Gazzetta</dt><dd>Lettere, Strillettere e un giornale che racconta ciò che accade davvero nel server.</dd></div>
       <div><dt>Torneo Tremaghi</dt><dd>Il Calice di Fuoco, le prove e il Ballo del Ceppo.</dd></div>
     </dl>
+    <p class="altro"><a class="btn" href="guida.html">Apri la guida di gioco</a></p>
   </div>
 </section>
 
 <section id="entrare">
-  <h2>Come si entra</h2>
-  <ul class="passi">
-    <li><h3>Il gioco</h3><p>Serve Hogwarts Legacy su PC, con ArcaneMP per giocare insieme agli altri.</p></li>
-    <li><h3>Il personaggio</h3><p>Scegli nome, origini e aspetto, poi scrivi la sua scheda direttamente in gioco.</p></li>
-    <li><h3>L'approvazione</h3><p>Lo staff legge la scheda. Quando è approvata, la tua storia comincia.</p></li>
-  </ul>
-  <p class="chiusura"><span class="stato">Il server è in arrivo</span><a class="btn chiaro" data-discord href="#" hidden>Entra nel Discord</a></p>
+  <h2>Come iniziare</h2>
+  <ol class="passi">
+    <li><h3>Leggi il regolamento</h3><p>Come si gioca una scena, cosa è vietato e come funzionano i duelli.</p><a class="btn" href="regolamento.html">Regolamento</a></li>
+    <li><h3>Prepara il Background</h3><p>Scrivi qui la storia del personaggio, poi copiala nella scheda in gioco. La approva lo staff.</p><a class="btn" href="background.html">Scrivi il Background</a></li>
+    <li><h3>Entra nel Discord</h3><p>Lì trovi lo staff e le novità sull'apertura. Per giocare servono 18 anni compiuti, Hogwarts Legacy su PC e ArcaneMP.</p><a class="btn chiaro" href="https://discord.gg/jTfANtmYg9">Entra nel Discord</a></li>
+  </ol>
 </section>
 </main>
 
 <footer>
-  <a href="#inizio">Torna al castello</a>
-  <p>Progetto amatoriale, non affiliato a Warner Bros. Games, Portkey Games o Avalanche Software.</p>
+  <div><a href="index.html">Home</a><a href="index.html#lore">Lore</a><a href="case.html">Le Case</a><a href="guida.html">Guida</a><a href="regolamento.html">Regolamento</a><a href="background.html">Background</a><a href="https://discord.gg/jTfANtmYg9">Discord</a></div>
+  <p>Progetto amatoriale, non affiliato a Warner Bros. Games, Portkey Games o Avalanche Software. Hogwarts Legacy e Harry Potter appartengono ai rispettivi titolari.</p>
 </footer>
 <script>
 {
