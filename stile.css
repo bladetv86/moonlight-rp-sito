@@ -1,0 +1,76 @@
+@font-face{font-family:"Cormorant Garamond";src:url(CormorantGaramond.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url(SourceSans3.woff2) format("woff2");font-weight:200 900;font-display:swap}
+:root{color-scheme:dark;--notte:#0b101d;--blu:#1b2946;--testo:#dee6f6;--second:#b9c6de;--argento:#c9dcf7;--lume:#ffc765;--titoli:"Cormorant Garamond",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:var(--notte)}
+body{margin:0;background:var(--notte);color:var(--testo);font:400 18px/1.55 "Source Sans 3","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,dl,dd,ol,ul{margin:0;padding:0}
+h2{font:700 clamp(38px,5vw,58px)/1.05 var(--titoli);text-wrap:balance}
+h3,dt{font:700 27px/1.15 var(--titoli)}
+a{color:inherit}
+a:focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:3px}
+[hidden]{display:none!important}
+
+/* prima schermata: la scena mantiene le proporzioni, così le luci restano sulle finestre */
+.arrivo{position:relative;height:100svh;min-height:560px;overflow:hidden}
+.scena{--w:max(100vw,177.8svh,996px);position:absolute;top:0;right:min(0px,50vw - var(--w)*.25);width:var(--w);aspect-ratio:16/9}
+@media(min-aspect-ratio:6/5){.scena{right:0}}
+.scena>img{position:absolute;inset:0;width:100%;height:100%}
+.scena .luce{left:17.1875%;width:82.8125%;opacity:0;animation:accendi .9s ease-out forwards,tremola 7s 9s ease-in-out infinite}
+.luce:nth-of-type(2){animation-delay:.6s,9s}.luce:nth-of-type(3){animation-delay:1.3s,11s}.luce:nth-of-type(4){animation-delay:1.8s,8s}.luce:nth-of-type(5){animation-delay:2.2s,12s}.luce:nth-of-type(6){animation-delay:2.6s,10s}
+.luce:nth-of-type(7){animation-duration:1.8s,9s;animation-delay:3.2s,13s}
+@keyframes accendi{0%{opacity:0}35%{opacity:.75}50%{opacity:.4}100%{opacity:1}}
+@keyframes tremola{0%,100%{opacity:1}44%{opacity:.9}52%{opacity:.74}60%{opacity:.95}}
+.alone{position:absolute;left:13.65%;top:22.9%;width:34%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgba(170,215,255,.34) 30%,rgba(130,170,255,.12) 48%,transparent 68%);mix-blend-mode:screen;animation:respira 8s ease-in-out infinite}
+@keyframes respira{50%{opacity:.35;scale:1.06}}
+.nebbia{position:absolute;inset:auto -15% -12%;height:52%;background:radial-gradient(ellipse at 22% 75%,rgba(150,175,220,.3),transparent 52%),radial-gradient(ellipse at 62% 88%,rgba(150,175,220,.24),transparent 48%),radial-gradient(ellipse at 92% 70%,rgba(150,175,220,.2),transparent 42%);filter:blur(16px);animation:scorri 26s ease-in-out infinite alternate;pointer-events:none}
+@keyframes scorri{from{transform:translateX(-7%)}to{transform:translateX(7%)}}
+.arrivo::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(transparent,var(--notte));pointer-events:none}
+nav{position:absolute;z-index:2;top:0;right:0;display:flex;gap:8px;padding:16px clamp(10px,3vw,40px);text-shadow:0 1px 6px #000}
+nav a{padding:10px 12px;text-decoration:none;font-weight:600;white-space:nowrap}
+nav a:hover,footer a:hover{color:#fff;text-decoration:underline;text-underline-offset:6px}
+.titolo{position:absolute;z-index:2;left:clamp(20px,5vw,90px);bottom:clamp(34px,8svh,90px);width:min(47vw,700px)}
+.titolo img{display:block;width:100%;height:auto;filter:drop-shadow(0 4px 10px rgba(0,0,0,.8))}
+.titolo p{margin:14px 0 24px;max-width:34em;font-size:clamp(18px,1.6vw,22px);line-height:1.45;text-shadow:0 1px 3px #000,0 0 18px #000}
+.azioni,.chiusura{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+.stato{font:700 28px/1 var(--titoli);color:var(--lume);text-shadow:0 1px 6px #000}
+.btn{display:inline-block;padding:13px 26px;border-radius:4px;font-weight:700;text-decoration:none;color:var(--testo);background:#161d2d;box-shadow:inset 0 0 0 1px rgba(201,220,247,.6),0 4px 12px rgba(0,0,0,.6)}
+.btn.chiaro{color:#0d131e;background:url(argento.webp) center/100% 100%;box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 4px 12px rgba(0,0,0,.7)}
+.btn:hover{filter:brightness(1.15)}
+@media(max-aspect-ratio:6/5){
+ .scena{--w:max(100vw,124svh,700px)}
+ .arrivo::after{height:62%;background:linear-gradient(transparent,var(--notte) 52%)}
+ .nebbia{bottom:24%;height:34%}
+ .titolo{left:20px;right:20px;width:auto;bottom:34px;text-align:center}
+ .titolo img{width:min(74vw,42svh,420px);margin:auto}
+ .titolo p{margin-inline:auto}.azioni{justify-content:center}
+ nav{left:0;justify-content:center;gap:0}
+}
+
+main>section{padding:clamp(70px,10vw,130px) clamp(20px,5vw,90px)}
+#percorso>*,#entrare>*{max-width:1240px;margin-inline:auto}
+.intro{margin-top:16px!important;font-size:20px;color:var(--second)}
+#percorso .intro{text-wrap:pretty}
+/* la luna cresce tappa dopo tappa */
+.fasi{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:54px 48px;margin-top:58px!important}
+.fasi i{display:block;width:76px;height:76px;border-radius:50%;margin-bottom:18px;background:url(fasi.webp) calc(var(--n)*20%) 0/600% 100%;box-shadow:0 0 0 1px rgba(140,165,210,.45),0 0 26px rgba(150,195,255,.3)}
+.fasi p,.passi p,dd{margin-top:8px;color:var(--second)}
+
+#castello{background:linear-gradient(rgba(5,8,17,.3),rgba(5,8,17,.52)),url(notte.webp) center 20%/cover}
+.finestra{max-width:1160px;margin:auto;text-align:center}
+.separatore{display:block;width:min(560px,90%);height:auto;margin:20px auto 46px}
+dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 70px;text-align:left;text-shadow:0 1px 3px #000,0 0 12px #000}
+dd{color:#d3dcec}
+dd b{font-weight:700}.g{color:#f09ab0}.t{color:#e4c98f}.c{color:#a5bff5}.s{color:#8ad6b2}
+
+#entrare{background:var(--blu)}
+.passi{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 48px;margin-block:44px 54px!important}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 40px;padding:32px clamp(20px,5vw,90px) 40px;font-size:15px;color:var(--second)}
+footer a{color:var(--testo);font-weight:600}
+@media(max-width:900px){.fasi,.passi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){
+ .fasi,.passi,dl{grid-template-columns:minmax(0,1fr);gap:30px}
+ .fasi li{display:grid;grid-template-columns:48px 1fr;column-gap:20px}.fasi i{width:48px;height:48px;grid-row:1/3;margin:0}
+ nav a{padding:10px 9px;font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.scena .luce{opacity:1}}
