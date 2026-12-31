@@ -241,3 +241,4 @@ html.calmo .js .appare{opacity:1;filter:none;translate:none}html.calmo #polvere,
 .effetti[aria-pressed=false]{color:#7c879d}.effetti[aria-pressed=true]{filter:drop-shadow(0 0 6px rgba(246,226,182,.8))}
 .barra .suono+.suono{margin-left:-14px}
 @media(max-width:370px){.barra .suono:not(.effetti){display:none}}
+.lavori{text-align:center;padding-block:70px}.lavori .rombo{margin:0 auto 34px}.lavori h2{justify-content:center;font-size:clamp(28px,4vw,40px)}.lavori .azioni{justify-content:center}
