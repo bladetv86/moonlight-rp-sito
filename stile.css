@@ -43,7 +43,7 @@ nav a:hover,footer a:hover{color:#fff;text-decoration:underline;text-underline-o
  .nebbia{bottom:24%;height:34%}
  .titolo{left:20px;right:20px;width:auto;bottom:34px;text-align:center}
  .titolo img{width:min(74vw,42svh,420px);margin:auto}
- .titolo p{margin-inline:auto}.azioni{justify-content:center}
+ .titolo p{margin-inline:auto}.azioni{justify-content:center;gap:14px 12px}.azioni .stato{flex-basis:100%}.azioni .btn{padding-inline:16px}
  nav{left:0;justify-content:center;gap:0}
 }
 
