@@ -18,11 +18,10 @@
     } catch {}
   };
   const carillon = () => [523, 659, 784, 988, 1175, 1568].forEach((f, i) => nota(f, i * .11, .05, 2.4));
-  /* effetti accesi o spenti: decide l'impostazione del computer, finché chi visita non sceglie da sé */
-  const scegli = si => { try { localStorage.setItem("moonlight-effetti", si ? "si" : "no"); location.reload(); } catch {} };
+  /* effetti sempre accesi, finché chi visita non li spegne con la bacchetta */
+  const scegli = si => { try { localStorage.setItem("moonlight-magia", si ? "si" : "no"); location.reload(); } catch {} };
   const be = q(".effetti");
   if (be) { be.setAttribute("aria-pressed", !calmo); be.setAttribute("aria-label", calmo ? "Accendi gli effetti magici" : "Spegni gli effetti magici"); be.title = be.getAttribute("aria-label"); be.addEventListener("click", () => scegli(calmo)); }
-  q("#accendi")?.addEventListener("click", () => { try { sessionStorage.setItem("rivedi", "1"); } catch {} scegli(true); });
   const bs = q(".suono:not(.effetti)");
   if (bs) {
     const segna = () => { bs.setAttribute("aria-pressed", suona); bs.setAttribute("aria-label", suona ? "Disattiva i suoni" : "Attiva i suoni"); };
@@ -124,10 +123,10 @@
 
   /* ── base comune per luna e finestre: uno shader con le sue immagini ── */
   const tenda = (c, frag, immagini, ogni, fps, pronta) => {
-    const g = c.getContext("webgl", { alpha: true, premultipliedAlpha: false }); if (!g) return c.remove();
+    const g = c.getContext("webgl", { alpha: true, premultipliedAlpha: false }); if (!g) { R.classList.add("senza3d"); return c.remove(); }
     const P = g.createProgram(), V = "attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}";
     for (const [t, s] of [[g.VERTEX_SHADER, V], [g.FRAGMENT_SHADER, "precision highp float;varying vec2 v;uniform float t,nox;" + frag]]) { const o = g.createShader(t); g.shaderSource(o, s); g.compileShader(o); g.attachShader(P, o); }
-    g.linkProgram(P); if (!g.getProgramParameter(P, g.LINK_STATUS)) { console.warn("Effetto non disponibile", g.getProgramInfoLog(P)); return c.remove(); } g.useProgram(P);
+    g.linkProgram(P); if (!g.getProgramParameter(P, g.LINK_STATUS)) { console.warn("Effetto non disponibile", g.getProgramInfoLog(P)); R.classList.add("senza3d"); return c.remove(); } g.useProgram(P);
     g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW); const l = g.getAttribLocation(P, "p"); g.enableVertexAttribArray(l); g.vertexAttribPointer(l, 2, g.FLOAT, false, 0, 0);
     const u = n => g.getUniformLocation(P, n);
     Promise.all(immagini.map(([src, vicino], i) => new Promise((si, no) => { const m = new Image(); m.onload = () => si([m, vicino, i]); m.onerror = no; m.src = src; }))).then(L => {
@@ -189,6 +188,7 @@
     if(tp>.9){vec3 arco=.5+.5*cos(6.283*(v.y*2.2+v.x*1.3+t*.06+vec3(0.,.33,.67)));col=mix(col,col*(.65+.7*arco),.38);}
     l*=1.-smoothstep(h(id+4.)*.7,h(id+4.)*.7+.3,nox);
     gl_FragColor=vec4(min(col*(.72+.42*l),1.),c.a*clamp(l*1.25,0.,1.));}`;
+  const lc = q(".luna-css"); if (lc) new ResizeObserver(() => lc.style.setProperty("--giro", -lc.clientHeight * 2.7 + "px")).observe(lc);
   if (!calmo && hero) {
     const sc = q(".scena"); luna(sc, "grande");
     const c = document.createElement("canvas"); c.className = "vetri"; sc.insertBefore(c, q(".luce", sc)); tenda(c, FINESTRE, [["luci.webp", false], ["finestre.png", true]], () => {}, 36, () => R.classList.add("vive"));
@@ -217,16 +217,6 @@
     lore.addEventListener("pointermove", e => { const r = lum.getBoundingClientRect(); manuale = performance.now(); lum.style.setProperty("--lx", e.clientX - r.left + "px"); lum.style.setProperty("--ly", e.clientY - r.top + "px"); });
     animaSe(lore, t => { if (performance.now() - manuale < 2500) return; lum.style.setProperty("--lx", 42 + 27 * Math.sin(t * .5) + "%"); lum.style.setProperty("--ly", 44 + 20 * Math.sin(t * .81) + "%"); });
   }
-
-  /* ── incantesimi da tastiera: lumos, nox ── */
-  const lampo = (x = innerWidth / 2, y = innerHeight / 2) => { const l = document.createElement("i"); l.className = "lampo"; l.style.setProperty("--x", x + "px"); l.style.setProperty("--y", y + "px"); document.body.append(l); setTimeout(() => l.remove(), 1200); scintille(x, y, 130); };
-  let scritto = "";
-  addEventListener("keydown", e => {
-    if (e.target.closest?.("input,textarea,select") || e.key.length !== 1) return;
-    scritto = (scritto + e.key.toLowerCase()).slice(-8);
-    if (scritto.endsWith("lumos")) { R.classList.remove("nox"); if (!calmo) lampo(); carillon(); }
-    if (scritto.endsWith("nox")) { R.classList.add("nox"); nota(196, 0, .08, 3); nota(147, .2, .08, 3); }
-  });
 
   /* ── la lettera d'ingresso ── */
   const let_ = q("#lettera");
