@@ -198,7 +198,7 @@ html.calmo{scroll-behavior:auto}html.calmo *,html.calmo *::before,html.calmo *::
 .cap[open] p{animation:inchiostro 1.5s ease-out}
 @keyframes inchiostro{0%{opacity:0;filter:blur(9px);color:#8fc0ff}55%{color:var(--oro2)}100%{opacity:1;filter:none}}
 
-.suono{width:42px;height:42px;display:grid;place-items:center;padding:0;border:0;background:none;color:var(--oro);font-size:23px}.suono[aria-pressed=false]{color:#7c879d}.suono[aria-pressed=true] .no{display:none}
+.suono{width:42px;height:42px;display:grid;place-items:center;padding:0;border:0;background:none;color:var(--oro);font-size:23px}.suono[aria-pressed=false]{color:#7c879d}
 @media(hover:none){}
 
 /* ── la lettera ── */
@@ -235,8 +235,6 @@ html.calmo .js .appare{opacity:1;filter:none;translate:none}html.calmo #polvere,
 @media(max-width:560px){.barra .disc{width:42px;padding:0;justify-content:center;font-size:0}.barra .logo img{height:36px}}
 
 .effetti[aria-pressed=false]{color:#7c879d}.effetti[aria-pressed=true]{filter:drop-shadow(0 0 6px rgba(246,226,182,.8))}
-.barra .suono+.suono{margin-left:-14px}
-@media(max-width:370px){.barra .suono:not(.effetti){display:none}}
 .lavori{text-align:center;padding-block:70px}.lavori .rombo{margin:0 auto 34px}.lavori h2{justify-content:center;font-size:clamp(28px,4vw,40px)}.lavori .azioni{justify-content:center}
 .attesa{display:flex;align-items:center;gap:14px;margin-bottom:16px;color:var(--oro);font:500 24px/1.2 var(--tit)}.attesa svg{font-size:28px}
 .lore .dentro{position:relative;z-index:1;pointer-events:none}.lore .dentro a,.lore .dentro summary{pointer-events:auto}

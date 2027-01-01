@@ -4,30 +4,10 @@
   const q = (s, e = document) => e.querySelector(s), qq = (s, e = document) => [...e.querySelectorAll(s)], caso = (a, b) => a + Math.random() * (b - a);
   const DPR = Math.min(devicePixelRatio || 1, 1.5);
 
-  /* ── suoni, creati al momento: niente file da scaricare ── */
-  let ac, suona = false;
-  try { suona = localStorage.getItem("moonlight-suoni") !== "no"; } catch { suona = true; }
-  const nota = (f, t = 0, v = .05, d = 1.8) => {
-    if (!suona) return;
-    try {
-      ac ||= new AudioContext(); if (ac.state === "suspended") ac.resume();
-      const o = ac.createOscillator(), o2 = ac.createOscillator(), g = ac.createGain(), g2 = ac.createGain(), s = ac.currentTime + t;
-      o.frequency.value = f; o2.frequency.value = f * 2.76; g2.gain.value = .28;
-      g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(v, s + .012); g.gain.exponentialRampToValueAtTime(.0001, s + d);
-      o.connect(g); o2.connect(g2).connect(g); g.connect(ac.destination); o.start(s); o2.start(s); o.stop(s + d); o2.stop(s + d);
-    } catch {}
-  };
-  const carillon = () => [523, 659, 784, 988, 1175, 1568].forEach((f, i) => nota(f, i * .11, .05, 2.4));
   /* effetti sempre accesi, finché chi visita non li spegne con la bacchetta */
   const scegli = si => { try { localStorage.setItem("moonlight-magia", si ? "si" : "no"); location.reload(); } catch {} };
   const be = q(".effetti");
   if (be) { be.setAttribute("aria-pressed", !calmo); be.setAttribute("aria-label", calmo ? "Accendi gli effetti magici" : "Spegni gli effetti magici"); be.title = be.getAttribute("aria-label"); be.addEventListener("click", () => scegli(calmo)); }
-  const bs = q(".suono:not(.effetti)");
-  if (bs) {
-    const segna = () => { bs.setAttribute("aria-pressed", suona); bs.setAttribute("aria-label", suona ? "Disattiva i suoni" : "Attiva i suoni"); };
-    segna();
-    bs.addEventListener("click", () => { suona = !suona; segna(); try { localStorage.setItem("moonlight-suoni", suona ? "si" : "no"); } catch {} nota(988); });
-  }
 
   /* ── polvere magica: pulviscolo, scia della bacchetta, scintille ── */
   let scintille = () => {};
@@ -48,7 +28,7 @@
       for (let i = 0; i < n; i++) { const k = i / n; nuova(mx + (e.clientX - mx) * k, my + (e.clientY - my) * k, caso(-16, 16), caso(-6, 34), caso(3, 9), caso(.5, 1.3), COL[casa] || (Math.random() < .7 ? ORO : BLU)); }
       mx = e.clientX; my = e.clientY;
     }, { passive: true });
-    addEventListener("pointerdown", e => { if (e.target.closest("input,textarea,select")) return; scintille(e.clientX, e.clientY, 40, e.target.closest(".casa")?.classList[1]); if (!e.target.closest(".busta,.suono")) { nota(1319, 0, .022, 1); nota(1976, .06, .016, 1); } });
+    addEventListener("pointerdown", e => { if (e.target.closest("input,textarea,select")) return; scintille(e.clientX, e.clientY, 40, e.target.closest(".casa")?.classList[1]); });
     let prima = 0;
     const giro = t => {
       requestAnimationFrame(giro); if (document.hidden) return;
@@ -227,8 +207,8 @@
     q("#salta").addEventListener("click", () => { if (!fatto) { fatto = true; entra(); } });
     busta.addEventListener("click", () => {
       if (fatto) return; fatto = true; if (calmo) return entra();
-      const r = q(".sigillo", busta).getBoundingClientRect(); scintille(r.left + r.width / 2, r.top + r.height / 2, 170); carillon(); let_.classList.add("aperta");
-      setTimeout(() => { let_.classList.add("luce"); nota(262, 0, .07, 4); nota(392, .1, .06, 4); nota(1047, .3, .04, 3); }, 4300); setTimeout(entra, 5300);
+      const r = q(".sigillo", busta).getBoundingClientRect(); scintille(r.left + r.width / 2, r.top + r.height / 2, 170); let_.classList.add("aperta");
+      setTimeout(() => { let_.classList.add("luce"); }, 4300); setTimeout(entra, 5300);
     });
   }
 }
