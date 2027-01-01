@@ -241,7 +241,7 @@ html.calmo .js .appare{opacity:1;filter:none;translate:none}html.calmo #polvere,
 @media(max-width:720px){.lore .dentro{padding-top:340px}}
 
 /* luna viva, raggi e finestre */
-.luna{position:absolute;aspect-ratio:1;translate:-50% -50%;pointer-events:none}
+.luna{position:absolute;border-radius:50%;aspect-ratio:1;translate:-50% -50%;pointer-events:none}
 .luna.grande{left:45.18%;top:22.92%;width:calc(10.62%*1.5)}
 .pagina>.luna.piccola{z-index:-1;left:calc(50vw + 453.7px);top:165px;width:235px;opacity:.82}
 .vetri{position:absolute;left:48.198%;top:0;width:51.802%;height:100%}

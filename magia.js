@@ -81,16 +81,16 @@
 
   /* ── nebbia viva (WebGL): si apre e si accende dove passa il mouse ── */
   const nebbia = (dove) => {
-    const c = tela("fumo", dove), g = c.getContext("webgl", { alpha: true, premultipliedAlpha: false }); if (!g) return c.remove();
+    const c = tela("fumo", dove), g = c.getContext("webgl", { alpha: true, premultipliedAlpha: true }); if (!g) return c.remove();
     const V = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}", F = `precision mediump float;uniform vec2 r,m;uniform float t,a;
     float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
     float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
     float b(vec2 p){float v=0.,k=.5;for(int i=0;i<5;i++){v+=k*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p;k*=.5;}return v;}
     void main(){vec2 u=gl_FragCoord.xy/r,p=vec2(u.x*r.x/r.y,u.y)*2.3,q=(gl_FragCoord.xy-m)/r.y;float d=length(q);
     p+=normalize(q+.0001)*.34*exp(-d*d*26.)*a;vec2 w=vec2(b(p+t*.05),b(p+4.7-t*.04));float f=b(p+w*1.7+vec2(t*.07,0.));
-    float base=smoothstep(.8,.02,u.y)*.95+.1;float s=smoothstep(.32,.8,f)*base;
+    float base=(1.-smoothstep(.02,.8,u.y))*.95+.1;float s=smoothstep(.32,.8,f)*base;
     vec3 col=mix(vec3(.24,.34,.62),vec3(.66,.8,1.),f);col=mix(col,vec3(1.,.76,.42),exp(-d*d*20.)*.75*a);
-    gl_FragColor=vec4(col,clamp(s*.9+exp(-d*d*30.)*.2*a*f,0.,1.));}`;
+    float A=clamp(s*.9+exp(-d*d*30.)*.2*a*f,0.,1.);gl_FragColor=vec4(min(col,1.)*A,A);}`;
     const P = g.createProgram(); for (const [k, s] of [[g.VERTEX_SHADER, V], [g.FRAGMENT_SHADER, F]]) { const o = g.createShader(k); g.shaderSource(o, s); g.compileShader(o); g.attachShader(P, o); }
     g.linkProgram(P); if (!g.getProgramParameter(P, g.LINK_STATUS)) return c.remove(); g.useProgram(P);
     g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW); g.enableVertexAttribArray(0); g.bindAttribLocation(P, 0, "p"); g.vertexAttribPointer(g.getAttribLocation(P, "p"), 2, g.FLOAT, false, 0, 0);
@@ -103,7 +103,7 @@
 
   /* ── base comune per luna e finestre: uno shader con le sue immagini ── */
   const tenda = (c, frag, immagini, ogni, fps, pronta) => {
-    const g = c.getContext("webgl", { alpha: true, premultipliedAlpha: false }); if (!g) { R.classList.add("senza3d"); return c.remove(); }
+    const g = c.getContext("webgl", { alpha: true, premultipliedAlpha: true }); if (!g) { R.classList.add("senza3d"); return c.remove(); }
     const P = g.createProgram(), V = "attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}";
     for (const [t, s] of [[g.VERTEX_SHADER, V], [g.FRAGMENT_SHADER, "precision highp float;varying vec2 v;uniform float t,nox;" + frag]]) { const o = g.createShader(t); g.shaderSource(o, s); g.compileShader(o); g.attachShader(P, o); }
     g.linkProgram(P); if (!g.getProgramParameter(P, g.LINK_STATUS)) { console.warn("Effetto non disponibile", g.getProgramInfoLog(P)); R.classList.add("senza3d"); return c.remove(); } g.useProgram(P);
@@ -129,7 +129,7 @@
     float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
     float b(vec2 p){return n(p)*.55+n(p*2.1+3.)*.28+n(p*4.3+7.)*.17;}
     vec2 uv(vec3 q){return vec2(fract(atan(q.y,q.x)/6.28318),.5+asin(clamp(q.z,-1.,1.))/3.14159);}
-    void main(){vec2 p=(v*2.-1.)*1.5;float r=length(p);float in_=smoothstep(1.,.982,r);
+    void main(){vec2 p=(v*2.-1.)*1.5;float r=length(p);float in_=(1.-smoothstep(.982,1.,r));
     vec3 N=vec3(p,sqrt(max(0.,1.-r*r)));float a=t*.11,k=.22;
     vec3 q=vec3(N.x,N.y*cos(k)-N.z*sin(k),N.y*sin(k)+N.z*cos(k));q=vec3(q.z*cos(a)-q.x*sin(a),q.z*sin(a)+q.x*cos(a),q.y);
     vec2 w=uv(q);w.x=clamp(w.x,.001,.999);vec3 s=texture2D(i0,w).rgb;float e=.0024;
@@ -139,12 +139,12 @@
     float d=max(0.,dot(B,L));float base=max(0.,dot(N,L));
     vec3 tinta=mix(vec3(.50,.86,1.),vec3(.88,.76,1.),smoothstep(-.7,.8,p.x*.6-p.y*.7+.35*sin(t*.4)));tinta=mix(tinta,vec3(1.,.86,.95),.35*smoothstep(.2,.9,p.x-p.y*.5));
     vec3 c=tinta*(pow(s.r,1.25)*1.28)*(.34+.95*d*smoothstep(-.1,.3,base))+tinta*.12;
-    float vena=smoothstep(.06,.0,abs(b(w*vec2(9.,5.)+t*.05)-.5))*s.b;c+=vec3(.35,.75,1.)*vena*(.35+.35*sin(t*1.3+w.x*20.));
+    float vena=(1.-smoothstep(.0,.06,abs(b(w*vec2(9.,5.)+t*.05)-.5)))*s.b;c+=vec3(.35,.75,1.)*vena*(.35+.35*sin(t*1.3+w.x*20.));
     c+=vec3(.55,.8,1.)*pow(1.-N.z,2.6)*.75;
     float nv=b(vec2(p.x*1.2-t*.075,p.y*3.1+t*.012));nv=smoothstep(.5,.8,nv);c=mix(c,vec3(.30,.38,.58),nv*.62);
-    float puls=.82+.18*sin(t*.85);float al=exp(-(r-1.)*5.2)*.62*puls+exp(-(r-1.)*16.)*.4;al*=smoothstep(1.5,1.12,r);
+    float puls=.82+.18*sin(t*.85);float al=exp(-(r-1.)*5.2)*.62*puls+exp(-(r-1.)*16.)*.4;al*=(1.-smoothstep(1.12,1.5,r));
     vec3 alo=mix(vec3(.58,.82,1.),vec3(.78,.74,1.),.5+.5*sin(t*.37));
-    float buio=1.-.45*nox;gl_FragColor=vec4(mix(alo,c,in_)*buio,mix(clamp(al,0.,1.)*(1.-nv*.35),1.,in_));}`;
+    float buio=1.-.45*nox;float A=mix(clamp(al,0.,1.)*(1.-nv*.35),1.,in_);gl_FragColor=vec4(clamp(mix(alo,c,in_)*buio,0.,1.)*A,A);}`;
   const luna = (dove, classe) => {
     const c = tela("luna " + classe, dove); let mx = 0, my = 0, x = 0, y = 0;
     addEventListener("pointermove", e => { mx = e.clientX / innerWidth * 2 - 1; my = 1 - e.clientY / innerHeight * 2; }, { passive: true });
@@ -160,14 +160,14 @@
     float per=9.+h(id+3.)*17.,fase=t/per+h(id+5.),ciclo=fract(fase),giro=floor(fase);
     float spenta=step(.6,h(id*1.7+giro))*smoothstep(.0,.05,ciclo-.35)*smoothstep(.0,.05,.68-ciclo);if(tp>.3)spenta=0.;
     float fiamma=.95+.34*(n1(t*5.5+id*13.)-.5)+.20*(n1(t*13.+id*7.)-.5);if(tp>.9)fiamma=.95+.16*sin(t*1.1+v.y*30.)*sin(t*.7+v.x*42.)+.1*(n1(t*3.)-.5);
-    float ombra=0.;if(tp<.3&&h(id+9.)>.55){float px=fract(t*.13+h(id+2.));ombra=smoothstep(.10,.0,abs(px-.5))*.75;}
+    float ombra=0.;if(tp<.3&&h(id+9.)>.55){float px=fract(t*.13+h(id+2.));ombra=(1.-smoothstep(.0,.10,abs(px-.5)))*.75;}
     float l=nasce*(1.-spenta)*fiamma*(1.-ombra);
     float g2=floor(t*.22+h(id+7.)*9.),f2=fract(t*.22+h(id+7.)*9.);float mg=step(.93,h(id*2.3+g2*5.1))*step(tp,.3)*smoothstep(0.,.04,f2)*exp(-f2*7.);
     vec3 col=c.rgb*vec3(1.08,1.,.92);float lu=dot(c.rgb,vec3(.4,.4,.2));float q=h(id+g2);vec3 inc=q<.33?vec3(.35,.7,1.3):q<.66?vec3(.4,1.25,.6):vec3(1.05,.45,1.3);
     col=mix(col,inc*lu*1.7,clamp(mg*1.6,0.,1.));l=max(l,mg*1.4*nasce);
     if(tp>.9){vec3 arco=.5+.5*cos(6.283*(v.y*2.2+v.x*1.3+t*.06+vec3(0.,.33,.67)));col=mix(col,col*(.65+.7*arco),.38);}
     l*=1.-smoothstep(h(id+4.)*.7,h(id+4.)*.7+.3,nox);
-    gl_FragColor=vec4(min(col*(.72+.42*l),1.),c.a*clamp(l*1.25,0.,1.));}`;
+    float A=c.a*clamp(l*1.25,0.,1.);gl_FragColor=vec4(clamp(col*(.72+.42*l),0.,1.)*A,A);}`;
   const lc = q(".luna-css"); if (lc) new ResizeObserver(() => lc.style.setProperty("--giro", -lc.clientHeight * 2.7 + "px")).observe(lc);
   if (!calmo && hero) {
     const sc = q(".scena"); luna(sc, "grande");
