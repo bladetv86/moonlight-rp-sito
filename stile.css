@@ -267,3 +267,10 @@ html.calmo .js .appare{opacity:1;filter:none;translate:none}html.calmo #polvere,
 footer{padding-bottom:26px}footer nav{padding-bottom:0}
 @media(max-width:720px){.hero h1{width:min(88vw,430px);margin-inline:auto}.hero h1 img{width:100%!important}}
 footer .diritti{margin-top:18px;font-size:15px;opacity:.75}
+
+/* regolamento */
+.regole{counter-reset:r}.regole li{counter-increment:r;position:relative;margin-top:12px;padding-left:40px}.regole li::before{content:counter(r) ".";position:absolute;left:0;color:var(--oro);font-weight:700}
+.voci{margin-bottom:22px}.voci td{vertical-align:top;padding-right:18px}.voci td:first-child{white-space:nowrap}
+.fine{justify-content:center;margin-top:0}
+@media(max-width:720px){.voci thead{display:none}.voci tr{display:block;padding:12px 0;border-bottom:1px solid var(--linea)}.voci td{display:block;padding:2px 0;border:0}.voci td[data-t]::before{content:attr(data-t) ": ";color:var(--oro)}}
+.box ul+p{margin-top:22px}.regolamento .apertura p{max-width:23em;margin-inline:auto}
