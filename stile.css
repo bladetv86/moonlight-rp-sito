@@ -1,3 +1,4 @@
+/* Moonlight RP · © 2027 BullMatt41. Tutti i diritti riservati (vedi LICENSE). */
 @font-face{font-family:Cinzel;src:url(Cinzel.woff2) format("woff2");font-weight:400 900;font-display:swap}
 @font-face{font-family:"Cormorant Garamond";src:url(CormorantGaramond.woff2) format("woff2");font-weight:300 700;font-display:swap}
 /* --oro è il colore di tutti i dettagli: cambiandolo qui cambia in tutto il sito */
@@ -265,3 +266,4 @@ html.calmo .js .appare{opacity:1;filter:none;translate:none}html.calmo #polvere,
 .calmo .scia{display:none}
 footer{padding-bottom:26px}footer nav{padding-bottom:0}
 @media(max-width:720px){.hero h1{width:min(88vw,430px);margin-inline:auto}.hero h1 img{width:100%!important}}
+footer .diritti{margin-top:18px;font-size:15px;opacity:.75}

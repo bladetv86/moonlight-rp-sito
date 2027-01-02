@@ -1,3 +1,4 @@
+/* Moonlight RP · © 2027 BullMatt41. Tutti i diritti riservati (vedi LICENSE). */
 /* Moonlight RP: effetti magici. Se una parte non è disponibile nel browser, il sito resta leggibile lo stesso. */
 {
   const R = document.documentElement, calmo = R.classList.contains("calmo"), tocco = matchMedia("(hover: none)").matches;
